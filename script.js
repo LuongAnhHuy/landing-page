@@ -178,3 +178,24 @@ window.addEventListener('scroll', () => {
     link.style.background = inView ? 'var(--purple-light)' : '';
   });
 });
+
+/* ---------- Bottom nav active state ---------- */
+const bottomNavItems = document.querySelectorAll('.bottom-nav-item');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + window.innerHeight / 2;
+  let current = 'hero';
+  sections.forEach(sec => {
+    if (scrollY >= sec.offsetTop) current = sec.id;
+  });
+  bottomNavItems.forEach(item => {
+    item.classList.toggle('active', item.dataset.section === current);
+  });
+});
+
+bottomNavItems.forEach(item => {
+  item.addEventListener('click', () => {
+    bottomNavItems.forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
