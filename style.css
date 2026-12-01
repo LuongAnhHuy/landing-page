@@ -504,6 +504,7 @@ ul { list-style: none; }
 }
 .product-badge.hot  { background: linear-gradient(135deg, #FF6B35, #FF4757); }
 .product-badge.sale { background: linear-gradient(135deg, #FCD34D, #F59E0B); color: var(--text); }
+.product-badge.sold-out { background: linear-gradient(135deg, #9ca3af, #6b7280); }
 
 .product-info { padding: 20px; }
 .product-category {
