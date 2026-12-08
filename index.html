@@ -25,6 +25,13 @@
         <li><a href="#contact">Liên hệ</a></li>
       </ul>
       <a href="#products" class="nav-cta">Mua ngay 🛒</a>
+      <div class="nav-auth">
+        <button class="nav-login-btn" id="navLoginBtn" type="button">🔐 Đăng nhập</button>
+        <span class="nav-user-chip" id="navUserChip" hidden>
+          <span id="navUserWelcome">Xin chào!</span>
+          <button class="nav-logout-btn" id="navLogoutBtn" type="button" title="Đăng xuất">Đăng xuất</button>
+        </span>
+      </div>
       <button class="hamburger" id="hamburger">&#9776;</button>
     </div>
   </nav>
@@ -1311,6 +1318,29 @@
   </footer>
 
   <script src="script.js"></script>
+
+  <!-- ========== LOGIN MODAL ========== -->
+  <div class="login-modal" id="loginModal" hidden>
+    <div class="login-modal-backdrop" id="loginBackdrop"></div>
+    <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="login-close" id="loginCloseBtn" type="button" aria-label="Đóng">&times;</button>
+      <div class="login-emoji">🔐</div>
+      <h2 id="loginTitle">Đăng nhập</h2>
+      <p class="login-sub">Dùng tài khoản do shop cấp để tiếp tục nha 🧸</p>
+      <form id="loginForm" novalidate>
+        <label class="login-field">
+          <span>Tên đăng nhập</span>
+          <input type="text" id="loginUsername" autocomplete="username" placeholder="admin" required />
+        </label>
+        <label class="login-field">
+          <span>Mật khẩu</span>
+          <input type="password" id="loginPassword" autocomplete="current-password" placeholder="••••••" required />
+        </label>
+        <p class="login-error" id="loginError" hidden></p>
+        <button type="submit" class="btn btn-primary login-submit" id="loginSubmitBtn">Đăng nhập 🚀</button>
+      </form>
+    </div>
+  </div>
 
   <!-- ========== BOTTOM NAV (mobile only) ========== -->
   <nav class="bottom-nav" id="bottomNav">

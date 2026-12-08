@@ -909,3 +909,195 @@ ul { list-style: none; }
     white-space: nowrap;
   }
 }
+
+
+/* =============================================
+   AUTH — nút đăng nhập navbar + modal login
+   ============================================= */
+
+/* --- Navbar auth --- */
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-login-btn {
+  border: 2px solid var(--pink);
+  background: var(--white);
+  color: var(--pink);
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: .9rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.nav-login-btn:hover {
+  background: var(--pink);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.nav-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--purple-light);
+  color: var(--text);
+  font-weight: 700;
+  font-size: .85rem;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+.nav-user-chip[hidden] { display: none; }
+
+.nav-logout-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.nav-logout-btn:hover { color: var(--pink); }
+
+@media (max-width: 768px) {
+  .nav-auth { margin-left: auto; }
+  .nav-login-btn { font-size: .8rem; padding: 6px 12px; }
+}
+
+/* --- Login modal --- */
+.login-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-modal[hidden] { display: none; }
+
+.login-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(45, 27, 78, .45);
+  backdrop-filter: blur(4px);
+}
+
+.login-card {
+  position: relative;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 64px rgba(168, 85, 247, .3);
+  padding: 36px 32px 32px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  animation: loginPop .3s cubic-bezier(.4, 0, .2, 1);
+}
+
+@keyframes loginPop {
+  from { opacity: 0; transform: translateY(24px) scale(.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.login-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: none;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.login-close:hover { background: var(--pink-light); color: var(--text); }
+
+.login-emoji { font-size: 2.6rem; margin-bottom: 6px; }
+
+.login-card h2 {
+  font-size: 1.5rem;
+  color: var(--text);
+  margin: 0 0 4px;
+}
+
+.login-sub {
+  color: var(--text-muted);
+  font-size: .9rem;
+  margin: 0 0 22px;
+}
+
+.login-field {
+  display: block;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.login-field span {
+  display: block;
+  font-size: .8rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.login-field input {
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-family: var(--font);
+  font-size: 1rem;
+  padding: 12px 14px;
+  outline: none;
+  transition: var(--transition);
+  box-sizing: border-box;
+}
+
+.login-field input:focus {
+  border-color: var(--purple);
+  background: var(--white);
+  box-shadow: 0 0 0 4px var(--purple-light);
+}
+
+.login-error {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+  font-size: .85rem;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  margin: 0 0 14px;
+}
+
+.login-error[hidden] { display: none; }
+
+.login-submit {
+  width: 100%;
+  border: none;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 14px;
+  cursor: pointer;
+}
+
+.login-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
